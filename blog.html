@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog | MINDSET Centro de Psicología Clínica y Neuropsicología</title>
+  <meta name="description" content="Blog de MINDSET – artículos sobre salud mental, neuropsicología, crianza y bienestar emocional.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary: #7aa8ab;
+      --primary-dark: #5b8a8e;
+      --primary-light: #eef5f5;
+      --accent: #6f94a6;
+      --accent-warm: #c4a882;
+      --green-wa: #25D366;
+      --text-dark: #2a3035;
+      --text-gray: #6b7280;
+      --bg-cream: #faf8f5;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-dark);
+      background: #fff;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
+
+    /* NAVBAR */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 80px;
+      z-index: 50;
+      background: #6f94a6;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+    .nav-logo {
+      height: 80px;
+      width: 200px;
+      object-fit: cover;
+      object-position: left center;
+      flex-shrink: 0;
+    }
+    .nav-links a {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: white;
+      text-decoration: none;
+      transition: color 0.2s;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { color: rgba(255,255,255,0.75); }
+    .nav-links a.active { color: rgba(255,255,255,0.75); border-bottom: 2px solid white; padding-bottom: 2px; }
+
+    .btn-nav {
+      background: white;
+      color: #6f94a6;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-nav:hover {
+      background: rgba(255,255,255,0.85);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    /* HERO */
+    .blog-hero {
+      padding: 160px 24px 80px;
+      background: var(--primary-light);
+      text-align: center;
+    }
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    /* COMING SOON */
+    .coming-soon {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .coming-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 32px;
+      font-size: 2rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.7);
+      padding: 40px 24px;
+    }
+    footer a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--primary); }
+
+    /* FLOATING WA */
+    #wa-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      background: var(--green-wa);
+      color: white;
+      padding: 14px 22px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    #wa-float:hover {
+      transform: scale(1.03) translateY(-2px);
+      box-shadow: 0 10px 32px rgba(37,211,102,0.5);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none !important; }
+      .hamburger { display: flex !important; }
+      #wa-float span { display: none; }
+      #wa-float { padding: 16px; border-radius: 50%; }
+    }
+    @media (min-width: 769px) {
+      .hamburger { display: none !important; }
+    }
+
+    /* Mobile Menu */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.98);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--text-dark);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+    #mobile-menu a:hover { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html">
+      <img src="Mindset_Photos/Mindset_logo.jpg" alt="MINDSET Logo" class="nav-logo" />
+    </a>
+    <div class="nav-links" style="display:flex; gap:32px; align-items:center;">
+      <a href="index.html#nosotros">Nosotros</a>
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#equipo">Equipo</a>
+      <a href="index.html#testimonios">Reseñas</a>
+      <a href="index.html#contacto">Contacto</a>
+      <a href="blog.html" class="active">Blog</a>
+    </div>
+    <a href="https://wa.me/593998300447?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20en%20Mindset." class="btn-nav nav-cta" target="_blank">
+      <i class="fa-solid fa-calendar-check"></i> Agendar Cita
+    </a>
+    <button class="hamburger" onclick="document.getElementById('mobile-menu').classList.add('open')"
+      style="background:none;border:none;cursor:pointer;padding:8px;display:flex;flex-direction:column;gap:5px;">
+      <span style="display:block;width:24px;height:2px;background:white;border-radius:2px;"></span>
+      <span style="display:block;width:24px;height:2px;background:white;border-radius:2px;"></span>
+      <span style="display:block;width:18px;height:2px;background:white;border-radius:2px;"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu">
+  <button onclick="document.getElementById('mobile-menu').classList.remove('open')"
+    style="position:absolute;top:24px;right:24px;background:none;border:none;cursor:pointer;font-size:1.5rem;color:var(--text-dark);">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+  <a href="index.html#nosotros" onclick="document.getElementById('mobile-menu').classList.remove('open')">Nosotros</a>
+  <a href="index.html#servicios" onclick="document.getElementById('mobile-menu').classList.remove('open')">Servicios</a>
+  <a href="index.html#equipo" onclick="document.getElementById('mobile-menu').classList.remove('open')">Equipo</a>
+  <a href="index.html#testimonios" onclick="document.getElementById('mobile-menu').classList.remove('open')">Reseñas</a>
+  <a href="index.html#contacto" onclick="document.getElementById('mobile-menu').classList.remove('open')">Contacto</a>
+  <a href="blog.html">Blog</a>
+  <a href="https://wa.me/593998300447" class="btn-nav" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i> Agendar Cita
+  </a>
+</div>
+
+<!-- HERO -->
+<div class="blog-hero">
+  <span class="section-label">Recursos &amp; Artículos</span>
+  <h1 style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300; line-height: 1.1; margin-bottom: 16px;">
+    El Blog de <em style="font-style:italic; color:var(--primary);">MINDSET</em>
+  </h1>
+  <p style="font-size: 1rem; color: var(--text-gray); max-width: 540px; margin: 0 auto; line-height: 1.7; font-weight: 300;">
+    Artículos sobre salud mental, neuropsicología, crianza, bienestar emocional y más — escritos por nuestras especialistas.
+  </p>
+</div>
+
+<!-- COMING SOON -->
+<div class="coming-soon">
+  <div class="coming-icon">✍️</div>
+  <h2 style="font-size: 2rem; font-weight: 400; margin-bottom: 16px;">
+    Próximamente
+  </h2>
+  <p style="font-size: 0.95rem; color: var(--text-gray); line-height: 1.8; margin-bottom: 40px;">
+    Estamos preparando contenido de calidad para ti. Pronto encontrarás aquí artículos, guías y recursos sobre salud mental escritos por nuestro equipo de especialistas.
+  </p>
+  <a href="https://wa.me/593998300447?text=Hola%2C%20quisiera%20recibir%20novedades%20del%20blog%20de%20Mindset." target="_blank"
+    style="background:var(--primary); color:white; padding:14px 32px; border-radius:50px; text-decoration:none; font-weight:600; font-size:0.9rem; display:inline-flex; align-items:center; gap:10px; transition: background 0.25s;">
+    <i class="fa-brands fa-whatsapp"></i> Avisame cuando haya contenido
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+    <p style="font-size:0.78rem; color:rgba(255,255,255,0.3); margin:0;">
+      © 2025 MINDSET Centro de Neuropsicología. Todos los derechos reservados.
+    </p>
+    <p style="font-size:0.78rem; color:rgba(255,255,255,0.3); margin:0;">
+      Kirei Cumbaya, El Potrero, 170157 Quito, Ecuador
+    </p>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a id="wa-float" href="https://wa.me/593998300447?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20en%20Mindset." target="_blank">
+  <i class="fa-brands fa-whatsapp fa-lg"></i>
+  <span>¡Agenda tu cita!</span>
+</a>
+
+</body>
+</html>

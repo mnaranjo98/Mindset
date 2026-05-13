@@ -15,7 +15,7 @@
       --primary: #7aa8ab;
       --primary-dark: #5b8a8e;
       --primary-light: #eef5f5;
-      --accent: #6b8994;
+      --accent: #6f94a6;
       --accent-warm: #c4a882;
       --green-wa: #25D366;
       --text-dark: #2a3035;
@@ -45,13 +45,13 @@
       top: 0; left: 0; right: 0;
       height: 80px;
       z-index: 50;
-      background: rgba(255,255,255,0.96);
+      background: #6f94a6;
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(168,194,196,0.2);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
       transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
     #navbar.hidden-nav { transform: translateY(-100%); }
-    #navbar.scrolled { box-shadow: 0 2px 20px rgba(107,137,148,0.12); }
+    #navbar.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.15); }
 
     .nav-inner {
       max-width: 1200px;
@@ -77,12 +77,34 @@
       font-size: 0.85rem;
       font-weight: 500;
       letter-spacing: 0.05em;
-      color: var(--text-dark);
+      color: white;
       text-decoration: none;
       transition: color 0.2s;
       text-transform: uppercase;
     }
-    .nav-links a:hover { color: var(--primary); }
+    .nav-links a:hover { color: rgba(255,255,255,0.75); }
+
+    .btn-nav {
+      background: white;
+      color: #6f94a6;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-nav:hover {
+      background: rgba(255,255,255,0.85);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
 
     .btn-primary {
       background: var(--primary);
@@ -535,17 +557,18 @@
       <a href="#equipo">Equipo</a>
       <a href="#testimonios">Reseñas</a>
       <a href="#contacto">Contacto</a>
+      <a href="blog.html" target="_blank">Blog</a>
     </div>
 
-    <a href="https://wa.me/593998300447?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20en%20Mindset." class="btn-primary nav-cta" target="_blank">
+    <a href="https://wa.me/593998300447?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20en%20Mindset." class="btn-nav nav-cta" target="_blank">
       <i class="fa-solid fa-calendar-check"></i> Agendar Cita
     </a>
 
     <button class="hamburger" onclick="document.getElementById('mobile-menu').classList.add('open')"
       style="background:none;border:none;cursor:pointer;padding:8px;display:flex;flex-direction:column;gap:5px;">
-      <span style="display:block;width:24px;height:2px;background:var(--text-dark);border-radius:2px;"></span>
-      <span style="display:block;width:24px;height:2px;background:var(--text-dark);border-radius:2px;"></span>
-      <span style="display:block;width:18px;height:2px;background:var(--text-dark);border-radius:2px;"></span>
+      <span style="display:block;width:24px;height:2px;background:white;border-radius:2px;"></span>
+      <span style="display:block;width:24px;height:2px;background:white;border-radius:2px;"></span>
+      <span style="display:block;width:18px;height:2px;background:white;border-radius:2px;"></span>
     </button>
   </div>
 </nav>
@@ -561,6 +584,7 @@
   <a href="#equipo" onclick="document.getElementById('mobile-menu').classList.remove('open')">Equipo</a>
   <a href="#testimonios" onclick="document.getElementById('mobile-menu').classList.remove('open')">Reseñas</a>
   <a href="#contacto" onclick="document.getElementById('mobile-menu').classList.remove('open')">Contacto</a>
+  <a href="blog.html" target="_blank">Blog</a>
   <a href="https://wa.me/593998300447" class="btn-primary" target="_blank">
     <i class="fa-brands fa-whatsapp"></i> Agendar Cita
   </a>
@@ -1013,7 +1037,7 @@
           </div>
           <div>
             <h3 style="font-size:1.5rem; font-weight:500; margin-bottom:4px;">MINDSET Cumbayá</h3>
-            <p style="font-size:0.88rem; color:var(--text-gray); margin:0;">Plaza del Rancho · Cumbayá, Ecuador</p>
+            <p style="font-size:0.88rem; color:var(--text-gray); margin:0;">Kirei Cumbaya, El Potrero, 170157 Quito, Ecuador</p>
           </div>
         </div>
 
@@ -1037,7 +1061,7 @@
         </div>
 
         <div style="display:flex; gap:16px; flex-wrap:wrap;">
-          <a href="https://www.google.com/maps/search/Plaza+del+Rancho+Cumbay%C3%A1" target="_blank" class="btn-primary" style="flex:1; justify-content:center; min-width:160px;">
+          <a href="https://maps.app.goo.gl/TqxHaUM8K2XFWaL99" target="_blank" class="btn-primary" style="flex:1; justify-content:center; min-width:160px;">
             <i class="fa-solid fa-map-location-dot"></i> Cómo Llegar
           </a>
           <a href="https://wa.me/593998300447?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20en%20Mindset." target="_blank" class="btn-secondary" style="flex:1; justify-content:center; min-width:160px;">
